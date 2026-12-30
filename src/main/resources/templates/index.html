@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Trang chủ - Household Store</title>
+
+    <link rel="stylesheet"
+          th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+          <link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<div class="app-layout">
+
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+    <main class="app-content">
+
+        <h2 class="page-title">Trang chủ</h2>
+
+        <div class="welcome-box">
+
+            <h3>
+                Xin chào,
+                <span th:text="${#authentication.name}">
+                    Username
+                </span>!
+            </h3>
+
+            <p class="mb-0">
+                Chào mừng bạn đến với hệ thống quản lý
+                cửa hàng đồ gia dụng.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+
+                <a th:href="@{/products}"
+                   class="module-card">
+<i class="bi bi-box-seam module-icon"></i>
+                    <h4>Sản phẩm</h4>
+
+                    <p class="mb-0">
+                        Xem danh mục sản phẩm đồ gia dụng.
+                    </p>
+
+                </a>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <a th:href="@{/inventory}"
+                   class="module-card">
+<i class="bi bi-buildings module-icon"></i>
+                    <h4>Tồn kho</h4>
+
+                    <p class="mb-0">
+                        Theo dõi số lượng hàng hóa.
+                    </p>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

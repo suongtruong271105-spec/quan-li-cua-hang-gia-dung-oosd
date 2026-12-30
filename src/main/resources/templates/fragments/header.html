@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<header th:fragment="header" class="app-header">
+
+    <a th:href="@{/}" class="app-brand">
+        <i class="bi bi-house-door-fill me-2"></i>
+        HOUSEHOLD STORE
+    </a>
+
+    <div>
+        <i class="bi bi-person-circle me-2"></i>
+        Xin chào,
+        <strong th:text="${#authentication.name}">
+            Username
+        </strong>
+    </div>
+
+</header>
+
+</body>
+</html>

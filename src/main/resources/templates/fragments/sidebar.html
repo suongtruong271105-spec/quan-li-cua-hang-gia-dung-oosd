@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<aside th:fragment="sidebar" class="app-sidebar">
+
+    <div class="menu-title">
+        QUẢN LÝ CỬA HÀNG
+    </div>
+
+    <a th:href="@{/}" class="menu-link">
+        <i class="bi bi-speedometer2"></i>
+        Trang chủ
+    </a>
+
+    <a th:href="@{/products}" class="menu-link">
+        <i class="bi bi-box-seam"></i>
+        Sản phẩm
+    </a>
+
+    <a th:href="@{/inventory}" class="menu-link">
+        <i class="bi bi-buildings"></i>
+        Tồn kho
+    </a>
+
+    <hr>
+
+    <form th:action="@{/logout}" method="post">
+        <button type="submit"
+                class="btn btn-outline-danger w-100">
+            <i class="bi bi-box-arrow-right"></i>
+            Đăng xuất
+        </button>
+    </form>
+
+</aside>
+
+</body>
+</html>

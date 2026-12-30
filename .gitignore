@@ -1,0 +1,28 @@
+
+# Maven build
+target/
+
+# Eclipse
+.classpath
+.project
+.settings/
+.factorypath
+
+# Local database
+data/
+*.mv.db
+*.trace.db
+*.lock.db
+
+# Log files
+*.log
+logs/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
