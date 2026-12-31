@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Chi tiết đơn hàng</title>
+
+    <link rel="stylesheet"
+          th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}">
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<div class="app-layout">
+
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+    <main class="app-content">
+
+        <!-- Tiêu đề -->
+        <div class="d-flex justify-content-between
+                    align-items-center flex-wrap gap-3 mb-4">
+
+            <div>
+                <h2 class="page-title mb-2">
+                    <i class="bi bi-receipt-cutoff"></i>
+                    Chi tiết đơn hàng
+                </h2>
+
+                <p class="text-muted mb-0">
+                    Thông tin chi tiết giao dịch bán hàng.
+                </p>
+            </div>
+
+            <a th:href="@{/orders}"
+               class="btn btn-outline-secondary">
+
+                <i class="bi bi-arrow-left me-1"></i>
+                Quay lại lịch sử
+            </a>
+
+        </div>
+
+        <!-- Thông tin đơn hàng -->
+        <div class="card border-0 shadow-sm mb-4">
+
+            <div class="card-header bg-white py-3">
+                <h5 class="mb-0">Thông tin đơn hàng</h5>
+            </div>
+
+            <div class="card-body">
+
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+                        <div class="text-muted small">
+                            Mã đơn hàng
+                        </div>
+
+                        <strong th:text="${order.id}"></strong>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="text-muted small">
+                            Ngày tạo
+                        </div>
+
+                        <strong th:text="${#temporals.format(
+                            order.dateCreated,
+                            'dd/MM/yyyy HH:mm:ss'
+                        )}"></strong>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="text-muted small mb-1">
+                            Trạng thái
+                        </div>
+
+                        <span class="badge text-bg-success"
+                              th:if="${order.orderStatus.name() == 'COMPLETED'}">
+                            Hoàn tất
+                        </span>
+
+                        <span class="badge text-bg-warning"
+                              th:if="${order.orderStatus.name() == 'OPEN'}">
+                            Chưa thanh toán
+                        </span>
+
+                        <span class="badge text-bg-info"
+                              th:if="${order.orderStatus.name() == 'PAID'}">
+                            Đã thanh toán
+                        </span>
+
+                        <span class="badge text-bg-danger"
+                              th:if="${order.orderStatus.name() == 'CANCELED'}">
+                            Đã hủy
+                        </span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="text-muted small">
+                            Phương thức thanh toán
+                        </div>
+
+                        <strong th:text="${paymentMethodLabel}"></strong>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Danh sách sản phẩm -->
+        <div class="card border-0 shadow-sm mb-4">
+
+            <div class="card-header bg-white py-3">
+                <h5 class="mb-0">
+                    Sản phẩm trong đơn hàng
+                </h5>
+            </div>
+
+            <div class="card-body">
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-light">
+                            <tr>
+                                <th>STT</th>
+                                <th>Tên sản phẩm</th>
+                                <th>Mã sản phẩm</th>
+                                <th class="text-center">Số lượng</th>
+                                <th class="text-end">Thành tiền</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr th:each="line, stat : ${order.orderLines}">
+
+                                <td th:text="${stat.count}"></td>
+
+                                <td>
+                                    <strong th:text="${line.productName}"></strong>
+                                </td>
+
+                                <td>
+                                    <strong th:text="${productCodes[line.productIdentifier.toString()]}"></strong>
+                                </td>
+
+                                <td class="text-center"
+                                    th:text="${line.quantity.amount}">
+                                </td>
+
+                                <td class="text-end text-nowrap fw-semibold"
+                                    th:text="${#numbers.formatDecimal(
+                                        line.price.number,
+                                        1, 'POINT', 0, 'COMMA'
+                                    ) + ' đ'}">
+                                </td>
+
+                            </tr>
+
+                            <tr th:if="${#lists.isEmpty(order.orderLines)}">
+                                <td colspan="5"
+                                    class="text-center text-muted py-4">
+                                    Đơn hàng không có sản phẩm.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Tổng thanh toán -->
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-body">
+
+                <div class="d-flex justify-content-between
+                            align-items-center">
+
+                    <h5 class="mb-0">
+                        Tổng thanh toán
+                    </h5>
+
+                    <h3 class="text-success mb-0"
+                        th:text="${#numbers.formatDecimal(
+                            order.total.number,
+                            1, 'POINT', 0, 'COMMA'
+                        ) + ' đ'}">
+                    </h3>
+
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<script th:src="@{/webjars/bootstrap/5.3.3/js/bootstrap.bundle.min.js}">
+</script>
+
+</body>
+</html>
