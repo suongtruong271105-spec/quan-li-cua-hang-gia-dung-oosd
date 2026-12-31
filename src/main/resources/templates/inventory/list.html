@@ -1,16 +1,13 @@
-
 <!DOCTYPE html>
 <html lang="vi" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <title>Quản lý tồn kho</title>
-<link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
     <link rel="stylesheet"
           th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}">
-          <link rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-      <link rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 </head>
 
 <body>
@@ -23,34 +20,135 @@
 
     <main class="app-content">
 
-    <h2>Danh sách tồn kho</h2>
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div>
+                <h2 class="mb-0">Danh sách tồn kho</h2>
+                <small class="text-muted">Theo dõi số lượng hàng hóa hiện có trong cửa hàng</small>
+            </div>
 
-    <table class="table table-bordered table-hover bg-white mt-3">
+            <div class="d-flex gap-2" th:if="${isManager}">
+                <a th:href="@{/manager/inventory/import}" class="btn btn-primary">
+                    <i class="bi bi-plus-circle me-1"></i>
+                    Nhập thêm hàng
+                </a>
+                <a th:href="@{/manager/inventory/receipts}" class="btn btn-outline-secondary">
+                    <i class="bi bi-clock-history me-1"></i>
+                    Lịch sử nhập hàng
+                </a>
+            </div>
+        </div>
 
-        <thead class="table-dark">
-            <tr>
-                <th>Mã sản phẩm</th>
-                <th>Tên sản phẩm</th>
-                <th>Số lượng tồn kho</th>
-            </tr>
-        </thead>
+        <!-- Thông báo thành công kèm tóm tắt phiếu nhập vừa tạo (UC-10 bước 9) -->
+        <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show" role="alert">
+            <div class="fw-semibold mb-1">
+                <i class="bi bi-check-circle-fill me-1"></i>
+                <span th:text="${successMessage}"></span>
+            </div>
+            <div th:if="${lastReceiptCode}" class="small">
+                <span>Mã phiếu: <strong th:text="${lastReceiptCode}"></strong></span> |
+                <span>Sản phẩm: <strong th:text="${lastProductCode + ' - ' + lastProductName}"></strong></span> |
+                <span>SL nhập: <strong th:text="${lastQuantity}"></strong></span> |
+                <span>Đơn giá nhập: <strong th:text="${#numbers.formatDecimal(lastImportPrice, 0, 'COMMA', 0, 'POINT') + ' VNĐ'}"></strong></span> |
+                <span>Thành tiền: <strong th:text="${#numbers.formatDecimal(lastTotalAmount, 0, 'COMMA', 0, 'POINT') + ' VNĐ'}"></strong></span> |
+                <span>Thời gian: <strong th:text="${lastImportDate}"></strong></span> |
+                <span>Người nhập: <strong th:text="${lastPerformedBy}"></strong></span> |
+                <span>Tồn mới: <strong th:text="${lastNewStock}"></strong></span>
+                <a th:href="@{/manager/inventory/receipts(productCode=${lastProductCode})}"
+                   class="ms-2 alert-link">
+                    Xem lịch sử nhập sản phẩm này
+                </a>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
+        </div>
 
-        <tbody>
-            <tr th:each="item : ${inventoryItems}">
+        <!-- Cảnh báo sản phẩm sắp hết hàng (EX-03, BR-20 - chỉ dành cho Quản lý) -->
+        <div th:if="${isManager and lowStockCount > 0}" class="alert alert-warning d-flex align-items-center" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2 fs-5"></i>
+            <div>
+                Cảnh báo tồn kho thấp: Hiện có
+                <strong th:text="${lowStockCount}"></strong>
+                sản phẩm đang kinh doanh có số lượng tồn kho nhỏ hơn hoặc bằng
+                <strong th:text="${lowStockThreshold}"></strong>.
+            </div>
+        </div>
 
-                <td th:text="${item.product.productCode}"></td>
+        <!-- Thanh tìm kiếm theo mã hoặc tên sản phẩm -->
+        <form th:action="@{/inventory}" method="get" class="row g-2 mb-3">
+            <div class="col-md-5">
+                <input type="text"
+                       name="keyword"
+                       th:value="${keyword}"
+                       class="form-control"
+                       placeholder="Tìm theo mã hoặc tên sản phẩm...">
+            </div>
+            <div class="col-auto">
+                <button type="submit" class="btn btn-outline-primary">
+                    <i class="bi bi-search me-1"></i>Tìm kiếm
+                </button>
+                <a th:if="${!keyword.isEmpty()}" th:href="@{/inventory}" class="btn btn-outline-secondary ms-1">
+                    Xóa lọc
+                </a>
+            </div>
+        </form>
 
-                <td th:text="${item.product.name}"></td>
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle bg-white">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Mã SP</th>
+                        <th>Tên sản phẩm</th>
+                        <th>Nhóm sản phẩm</th>
+                        <th>Thương hiệu</th>
+                        <th class="text-end">Giá bán</th>
+                        <th class="text-center">Trạng thái</th>
+                        <th class="text-center">Số lượng tồn</th>
+                        <th th:if="${isManager}" class="text-center">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:if="${#lists.isEmpty(inventoryItems)}">
+                        <td th:colspan="${isManager ? 8 : 7}" class="text-center text-muted py-4">
+                            Không tìm thấy sản phẩm nào trong kho.
+                        </td>
+                    </tr>
 
-                <td th:text="${item.quantity}"></td>
+                    <tr th:each="item : ${inventoryItems}"
+                        th:classappend="${isManager and item.lowStock} ? 'table-warning' : ''">
+                        <td class="fw-semibold" th:text="${item.productCode}"></td>
+                        <td th:text="${item.productName}"></td>
+                        <td th:text="${item.category}"></td>
+                        <td th:text="${item.brand}"></td>
+                        <td class="text-end"
+                            th:text="${#numbers.formatDecimal(item.sellingPrice, 0, 'COMMA', 0, 'POINT') + ' VNĐ'}"></td>
+                        <td class="text-center">
+                            <span th:if="${item.active}" class="badge bg-success">Đang kinh doanh</span>
+                            <span th:unless="${item.active}" class="badge bg-secondary">Ngừng kinh doanh</span>
+                        </td>
+                        <td class="text-center">
+                            <span class="fw-bold" th:text="${item.quantity}"></span>
+                            <span th:if="${isManager and item.lowStock}"
+                                  class="badge bg-danger ms-1">
+                                Sắp hết hàng
+                            </span>
+                        </td>
+                        <td th:if="${isManager}" class="text-center">
+                            <a th:if="${item.active}"
+                               th:href="@{/manager/inventory/import(productCode=${item.productCode})}"
+                               class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-box-arrow-in-down me-1"></i>Nhập hàng
+                            </a>
+                            <span th:unless="${item.active}"
+                                  class="text-muted small">Ngừng nhập</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
 
-            </tr>
-        </tbody>
-
-    </table>
     </main>
 
 </div>
 
+<script th:src="@{/webjars/bootstrap/5.3.3/js/bootstrap.bundle.min.js}"></script>
 </body>
 </html>
