@@ -1,4 +1,4 @@
-package com.householdstore.service;
+package com.householdstore.dto;
 
 import java.math.BigDecimal;
 

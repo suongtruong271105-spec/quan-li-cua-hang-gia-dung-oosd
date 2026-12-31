@@ -7,7 +7,8 @@ import java.util.List;
 import java.util.Map;
 
 import com.householdstore.domain.StockReceipt;
-import com.householdstore.service.InventoryItemView;
+import com.householdstore.dto.InventoryItemView;
+import com.householdstore.dto.StockImportForm;
 import com.householdstore.service.InventoryService;
 
 import org.springframework.security.core.Authentication;
@@ -203,42 +204,5 @@ public class InventoryController {
         }
         return authentication.getAuthorities().stream()
                 .anyMatch(auth -> roleName.equals(auth.getAuthority()));
-    }
-    
-    
-    /**
-     * Form dữ liệu cho biểu mẫu nhập thêm hàng (UC-10).
-     * Giữ kiểu String cho số lượng và đơn giá để kiểm tra lỗi nhập liệu chi tiết
-     * (rỗng, nhập chữ, nhập số thập phân) và giữ lại dữ liệu hợp lệ khi báo lỗi.
-     */
-    public static class StockImportForm {
-
-        private String productCode = "";
-        private String quantity = "";
-        private String importPrice = "";
-
-        public String getProductCode() {
-            return productCode;
-        }
-
-        public void setProductCode(String productCode) {
-            this.productCode = productCode;
-        }
-
-        public String getQuantity() {
-            return quantity;
-        }
-
-        public void setQuantity(String quantity) {
-            this.quantity = quantity;
-        }
-
-        public String getImportPrice() {
-            return importPrice;
-        }
-
-        public void setImportPrice(String importPrice) {
-            this.importPrice = importPrice;
-        }
     }
 }
