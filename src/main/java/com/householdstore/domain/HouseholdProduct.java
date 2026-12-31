@@ -1,11 +1,11 @@
 
 package com.householdstore.domain;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-
 import org.javamoney.moneta.Money;
 import org.salespointframework.catalog.Product;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
 
 @Entity
 public class HouseholdProduct extends Product {
@@ -18,15 +18,14 @@ public class HouseholdProduct extends Product {
     private String size;
 
     private String brand;
-
+    @Column(length = 255)
+    private String image;
     private boolean active = true;
 
-    // Constructor dành cho JPA
     @SuppressWarnings("deprecation")
     protected HouseholdProduct() {
     }
 
-    // Constructor tạo sản phẩm
     public HouseholdProduct(
             String productCode,
             String name,
@@ -75,12 +74,17 @@ public class HouseholdProduct extends Product {
     public void setBrand(String brand) {
         this.brand = brand;
     }
+    public String getImage() {
+        return image;
+    }
 
+    public void setImage(String image) {
+        this.image = image;
+    }
     public boolean isActive() {
         return active;
     }
 
-    // Ngừng kinh doanh sản phẩm
     public void discontinue() {
         this.active = false;
     }
