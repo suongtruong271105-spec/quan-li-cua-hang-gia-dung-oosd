@@ -10,6 +10,7 @@ import java.util.UUID;
 
 import com.householdstore.domain.HouseholdProduct;
 import com.householdstore.domain.StockReceipt;
+import com.householdstore.dto.InventoryItemView;
 import com.householdstore.repository.HouseholdCatalog;
 import com.householdstore.repository.StockReceiptRepository;
 
