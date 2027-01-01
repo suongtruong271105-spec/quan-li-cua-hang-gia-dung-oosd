@@ -13,18 +13,15 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.server.ResponseStatusException;
-import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.householdstore.domain.HouseholdProduct;
 import com.householdstore.service.OrderService;
 import com.householdstore.service.ProductService;
 
 /**
- * Controller quản lý đơn hàng.
- * Thành viên 3 - UC14, UC19, UC20.
+ * Controller quản lý đơn hàng. UC19, UC20.
  */
 @Controller
 @RequestMapping("/orders")
@@ -42,37 +39,6 @@ public class OrderController {
     }
 
     /**
-     * UC-14: Tiếp nhận yêu cầu thanh toán và tạo đơn hàng.
-     */
-    @PostMapping("/checkout")
-    public String checkout(
-            Authentication authentication,
-            RedirectAttributes redirectAttributes) {
-
-        try {
-
-            Order order = orderService.checkout(
-                    authentication.getName());
-
-            redirectAttributes.addFlashAttribute(
-                    "successMessage",
-                    "Thanh toán thành công! "
-                    + "Đơn hàng đã được hoàn tất.");
-
-            return "redirect:/orders/" + order.getId();
-
-        } catch (IllegalArgumentException
-                | IllegalStateException ex) {
-
-            redirectAttributes.addFlashAttribute(
-                    "errorMessage",
-                    ex.getMessage());
-
-            return "redirect:/sales/cart";
-        }
-    }
-
-    /**
      * UC-19: Hiển thị lịch sử đơn hàng.
      */
     @GetMapping
@@ -84,7 +50,44 @@ public class OrderController {
                 orderService.getOrderHistory(
                         authentication.getName());
 
+        // Chuyển phương thức thanh toán thành tên dễ hiểu.
+        Map<String, String> paymentMethodLabels = new HashMap<>();
+
+        for (Order order : orders) {
+
+            String label = "Chưa xác định";
+
+            if (order.getPaymentMethod() != null) {
+
+                String paymentMethodName = order
+                        .getPaymentMethod()
+                        .getClass()
+                        .getSimpleName();
+
+                if ("Cash".equals(paymentMethodName)) {
+
+                    label = "Tiền mặt";
+
+                } else if ("TransferPaymentMethod"
+                        .equals(paymentMethodName)) {
+
+                    label = "Chuyển khoản mô phỏng";
+
+                } else {
+
+                    label = paymentMethodName;
+                }
+            }
+
+            paymentMethodLabels.put(
+                    order.getId().toString(),
+                    label);
+        }
+
         model.addAttribute("orders", orders);
+
+        model.addAttribute("orders", orders);
+        model.addAttribute("paymentMethodLabels", paymentMethodLabels);
 
         return "orders/list";
     }
@@ -132,7 +135,7 @@ public class OrderController {
                     "productCodes",
                     productCodes);
 
-            // 3. Hiển thị phương thức thanh toán.
+            // 3. Hiển thị tên phương thức thanh toán.
             String paymentMethodLabel = "Chưa xác định";
 
             if (order.getPaymentMethod() != null) {
@@ -143,8 +146,15 @@ public class OrderController {
                         .getSimpleName();
 
                 if ("Cash".equals(paymentMethodName)) {
+
                     paymentMethodLabel = "Tiền mặt";
+
+                } else if ("TransferPaymentMethod".equals(paymentMethodName)) {
+
+                    paymentMethodLabel = "Chuyển khoản mô phỏng";
+
                 } else {
+
                     paymentMethodLabel =
                             order.getPaymentMethod().toString();
                 }

@@ -285,23 +285,42 @@
 
                     </div>
 
-                    <!-- Thanh toán -->
-                    <div class="text-end mt-3">
+					<!-- Thanh toán -->
+					<div class="mt-3">
+					    <form th:action="@{/sales/checkout}"
+					          method="post">
 
-                        <form th:action="@{/orders/checkout}"
-                              method="post">
+					        <div class="mb-3">
+					            <label for="paymentCode" class="form-label">
+					                Phương thức thanh toán
+					            </label>
 
-                            <button type="submit"
-                                    class="btn btn-success">
+					            <select id="paymentCode"
+					                    name="paymentCode"
+					                    class="form-select"
+					                    required>
 
-                                <i class="bi bi-credit-card me-1"></i>
-                                Xác nhận và thanh toán
+					                <option value="CASH" selected>
+					                    Thanh toán tiền mặt
+					                </option>
 
-                            </button>
+					                <option value="TRANSFER">
+					                    Chuyển khoản mô phỏng
+					                </option>
 
-                        </form>
+					            </select>
+					        </div>
 
-                    </div>
+					        <div class="text-end">
+					            <button type="submit"
+					                    class="btn btn-success">
+					                <i class="bi bi-credit-card me-1"></i>
+					                Xác nhận và thanh toán
+					            </button>
+					        </div>
+
+					    </form>
+					</div>
 
                 </div>
 
