@@ -53,5 +53,14 @@ public class UserDataInitializer implements DataInitializer {
 
             LOG.info("Created default staff account.");
         }
+
+        if (userAccountManagement.findByUsername("staff2").isEmpty()) {
+
+            userAccountManagement.create(
+                "staff2",
+                UnencryptedPassword.of("123"),
+                Role.of("STAFF")
+            );
+        }
     }
 }
