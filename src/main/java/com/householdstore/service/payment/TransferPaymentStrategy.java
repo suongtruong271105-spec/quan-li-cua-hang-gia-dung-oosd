@@ -7,7 +7,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 /**
- * Chiến lược thanh toán chuyển khoản mô phỏng.
+ * Chiến lược thanh toán chuyển khoản.
  *
  * Concrete Strategy trong Strategy Pattern.
  * Triển khai giao diện PaymentStrategy.
@@ -36,7 +36,7 @@ public class TransferPaymentStrategy implements PaymentStrategy {
     }
 
     /**
-     * Phương thức chuyển khoản mô phỏng.
+     * Phương thức chuyển khoản.
      */
     @Override
     public PaymentMethod getPaymentMethod() {
@@ -44,7 +44,7 @@ public class TransferPaymentStrategy implements PaymentStrategy {
     }
 
     /**
-     * Thực hiện thanh toán chuyển khoản mô phỏng.
+     * Thực hiện thanh toán chuyển khoản.
      */
     @Override
     public boolean pay(MonetaryAmount amount) {

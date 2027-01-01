@@ -31,7 +31,7 @@ import org.springframework.data.util.Streamable;
 /**
  * Kiểm thử nghiệp vụ tra cứu lịch sử đơn hàng.
  *
- * Thành viên 3 - UC19.
+ * UC19.
  */
 @ExtendWith(MockitoExtension.class)
 class OrderServiceTest {

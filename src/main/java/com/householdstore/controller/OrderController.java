@@ -71,7 +71,7 @@ public class OrderController {
                 } else if ("TransferPaymentMethod"
                         .equals(paymentMethodName)) {
 
-                    label = "Chuyển khoản mô phỏng";
+                    label = "Chuyển khoản";
 
                 } else {
 
@@ -151,7 +151,7 @@ public class OrderController {
 
                 } else if ("TransferPaymentMethod".equals(paymentMethodName)) {
 
-                    paymentMethodLabel = "Chuyển khoản mô phỏng";
+                    paymentMethodLabel = "Chuyển khoản";
 
                 } else {
 
