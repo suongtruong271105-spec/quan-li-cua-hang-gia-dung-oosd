@@ -15,7 +15,7 @@ import com.householdstore.service.payment.TransferPaymentStrategy;
 /**
  * Kiểm thử các chiến lược thanh toán.
  *
- * Thành viên 3 - UC16.
+ * UC16.
  */
 class PaymentStrategyTest {
 

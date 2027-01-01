@@ -43,7 +43,7 @@ import com.householdstore.service.payment.PaymentStrategy;
 /**
  * Kiểm thử nghiệp vụ thanh toán và checkout.
  *
- * Thành viên 3 - UC14, UC16, UC17, UC18.
+ * UC14, UC16, UC17, UC18.
  */
 @ExtendWith(MockitoExtension.class)
 class SalesServiceCheckoutTest {

@@ -272,7 +272,7 @@ public class SalesService {
      * Tìm chiến lược thanh toán theo mã phương thức.
      *
      * CASH: Tiền mặt.
-     * TRANSFER: Chuyển khoản mô phỏng.
+     * TRANSFER: Chuyển khoản.
      */
     private PaymentStrategy findPaymentStrategy(
             String paymentCode) {
