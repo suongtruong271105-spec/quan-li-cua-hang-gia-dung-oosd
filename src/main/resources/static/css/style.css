@@ -163,3 +163,253 @@ body {
     display: block;
     margin-bottom: 15px;
 }
+/* Product detail */
+
+.product-placeholder {
+    width: 160px;
+    height: 160px;
+    margin: 0 auto;
+    border-radius: 16px;
+    background-color: #edf3ef;
+    color: #204537;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-placeholder i {
+    font-size: 64px;
+}
+/* =====================================
+   UC-21: Gợi ý sản phẩm cùng nhóm
+   ===================================== */
+
+.related-product-card {
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.related-product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1) !important;
+}
+
+.related-product-image {
+    height: 130px;
+    background-color: #edf3ef;
+    color: #204537;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.related-product-image i {
+    font-size: 48px;
+}
+
+.related-product-card h6 {
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+/* ==========================================
+   PRODUCT IMAGE UPLOAD
+   ========================================== */
+
+.image-upload-container {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 20px;
+    border: 1px dashed #cbd5d1;
+    border-radius: 12px;
+    background-color: #fafcfb;
+}
+
+.image-preview-box {
+    width: 180px;
+    height: 180px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border: 1px solid #e2e8e5;
+    border-radius: 12px;
+    background-color: #ffffff;
+}
+
+.image-preview-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-color: #edf3ef;
+    color: #204537;
+}
+
+.image-preview-placeholder i {
+    font-size: 48px;
+}
+
+.image-preview-placeholder span {
+    font-size: 13px;
+    color: #6c757d;
+}
+
+.image-preview {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.image-upload-content {
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* ==========================================
+   PRODUCT THUMBNAIL
+   ========================================== */
+
+.product-thumbnail {
+    width: 64px;
+    height: 64px;
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background-color: #ffffff;
+}
+
+.product-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.product-thumbnail-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #edf3ef;
+    color: #204537;
+}
+
+.product-thumbnail-placeholder i {
+    font-size: 24px;
+}
+
+
+/* ==========================================
+   PRODUCT DETAIL IMAGE
+   ========================================== */
+
+.product-detail-image {
+    width: 100%;
+    max-width: 320px;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto;
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    background-color: #ffffff;
+}
+
+.product-detail-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 12px;
+}
+
+.product-detail-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background-color: #edf3ef;
+    color: #204537;
+}
+
+.product-detail-placeholder i {
+    font-size: 64px;
+}
+
+.product-detail-placeholder span {
+    font-size: 14px;
+    color: #6c757d;
+}
+
+
+/* ==========================================
+   RELATED PRODUCT IMAGE
+   ========================================== */
+
+.related-product-image {
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.related-product-image img {
+    width: 100%;
+    height: 100%;
+    padding: 12px;
+    object-fit: contain;
+    transition: transform 0.2s ease;
+}
+
+.related-product-card:hover .related-product-image img {
+    transform: scale(1.05);
+}
+
+.related-image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #edf3ef;
+    color: #204537;
+}
+
+.related-image-placeholder i {
+    font-size: 48px;
+}
+
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 768px) {
+
+    .image-upload-container {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+    }
+
+    .image-preview-box {
+        margin: 0 auto;
+    }
+
+    .product-thumbnail {
+        width: 48px;
+        height: 48px;
+    }
+
+    .related-product-image {
+        height: 150px;
+    }
+}

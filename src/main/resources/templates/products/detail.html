@@ -1,0 +1,367 @@
+
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Chi tiết sản phẩm</title>
+
+    <link rel="stylesheet"
+          th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}">
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<div class="app-layout">
+
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+    <main class="app-content">
+
+        <!-- Quay lại danh sách -->
+        <a th:href="@{/products}"
+           class="btn btn-outline-secondary mb-3">
+
+            <i class="bi bi-arrow-left me-1"></i>
+            Quay lại danh sách
+
+        </a>
+
+        <!-- Tiêu đề -->
+        <div class="mb-4">
+
+            <h2 class="page-title">
+                <i class="bi bi-box-seam"></i>
+                Chi tiết sản phẩm
+            </h2>
+
+            <p class="text-muted">
+                Thông tin chi tiết sản phẩm trong cửa hàng
+            </p>
+
+        </div>
+
+        <!-- Thông tin sản phẩm -->
+        <div class="card border-0 shadow-sm mb-4">
+
+            <div class="card-body p-4">
+
+                <div class="row align-items-center g-4">
+
+                    <!-- Hình đại diện -->
+                    <div class="col-md-4 text-center">
+
+<!-- Hình ảnh sản phẩm chính -->
+<div class="product-detail-image">
+
+    <img th:if="${product.image != null
+                 and !product.image.isBlank()}"
+
+         th:src="@{/product-images/{fileName}
+                    (fileName=${product.image})}"
+
+         th:alt="${product.name}"
+
+         onerror="this.classList.add('d-none');
+                  this.nextElementSibling.classList.remove('d-none');">
+
+    <div class="product-detail-placeholder"
+         th:classappend="${product.image != null
+            and !product.image.isBlank()}
+            ? 'd-none' : ''">
+
+        <i class="bi bi-box-seam"></i>
+
+        <span>Chưa có hình ảnh</span>
+
+    </div>
+
+</div>
+
+                    </div>
+
+                    <!-- Thông tin chính -->
+                    <div class="col-md-8">
+
+                        <div class="text-muted mb-2"
+                             th:text="${product.productCode}">
+                        </div>
+
+                        <h3 class="fw-bold"
+                            th:text="${product.name}">
+                        </h3>
+
+                        <h3 class="text-success fw-bold mb-3"
+                            th:text="${#numbers.formatDecimal(
+                                product.price.number,
+                                1, 'POINT', 0, 'COMMA'
+                            ) + ' đ'}">
+                        </h3>
+
+                        <span th:if="${product.active}"
+                              class="badge text-bg-success">
+
+                            Đang kinh doanh
+
+                        </span>
+
+                        <span th:unless="${product.active}"
+                              class="badge text-bg-secondary">
+
+                            Ngừng kinh doanh
+
+                        </span>
+
+                        <!-- Cập nhật: Manager -->
+                        <div class="mt-3"
+                             th:if="${#authorization.expression('hasRole(''MANAGER'')')}">
+
+                            <a th:href="@{/manager/products/{id}/edit(id=${product.id})}"
+                               class="btn btn-outline-primary">
+
+                                <i class="bi bi-pencil-square me-1"></i>
+                                Cập nhật sản phẩm
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <hr class="my-4">
+
+                <!-- Thông tin thuộc tính -->
+                <h5 class="fw-bold mb-3">
+
+                    <i class="bi bi-info-circle me-1"></i>
+                    Thông tin sản phẩm
+
+                </h5>
+
+                <div class="table-responsive">
+
+                    <table class="table align-middle mb-0">
+
+                        <tbody>
+
+                            <tr>
+
+                                <th class="text-muted"
+                                    style="width: 35%;">
+
+                                    Mã sản phẩm
+
+                                </th>
+
+                                <td th:text="${product.productCode}">
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <th class="text-muted">
+                                    Nhóm sản phẩm
+                                </th>
+
+                                <td>
+
+                                    <span th:each="category : ${product.categories}"
+                                          th:text="${category}"
+                                          class="badge text-bg-light border me-1">
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <th class="text-muted">
+                                    Chất liệu
+                                </th>
+
+                                <td th:text="${product.material}">
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <th class="text-muted">
+                                    Kích thước
+                                </th>
+
+                                <td th:text="${product.size}">
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <th class="text-muted">
+                                    Thương hiệu
+                                </th>
+
+                                <td th:text="${product.brand}">
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- UC-21: Gợi ý sản phẩm cùng nhóm -->
+        <section class="mt-4">
+
+            <div class="mb-3">
+
+                <h4 class="fw-bold">
+
+                    <i class="bi bi-collection me-1"></i>
+                    Sản phẩm cùng nhóm
+
+                </h4>
+
+                <p class="text-muted">
+
+                    Tham khảo các sản phẩm khác
+                    thuộc cùng nhóm sản phẩm.
+
+                </p>
+
+            </div>
+
+            <!-- Có sản phẩm gợi ý -->
+            <div th:unless="${#lists.isEmpty(relatedProducts)}"
+                 class="row g-3">
+
+                <div class="col-sm-6 col-xl-3"
+                     th:each="related : ${relatedProducts}">
+
+                    <div class="card related-product-card
+                                border-0 shadow-sm h-100">
+
+                        <!-- Hình đại diện -->
+                       <!-- Hình ảnh sản phẩm gợi ý -->
+<div class="related-product-image">
+
+    <img th:if="${related.image != null
+                 and !related.image.isBlank()}"
+
+         th:src="@{/product-images/{fileName}
+                    (fileName=${related.image})}"
+
+         th:alt="${related.name}"
+
+         loading="lazy"
+
+         onerror="this.classList.add('d-none');
+                  this.nextElementSibling.classList.remove('d-none');">
+
+    <div class="related-image-placeholder"
+         th:classappend="${related.image != null
+            and !related.image.isBlank()}
+            ? 'd-none' : ''">
+
+        <i class="bi bi-box-seam"></i>
+
+    </div>
+
+</div>
+
+                        <div class="card-body d-flex flex-column">
+
+                            <!-- Mã sản phẩm -->
+                            <small class="text-muted mb-2"
+                                   th:text="${related.productCode}">
+                            </small>
+
+                            <!-- Tên sản phẩm -->
+                            <h6 class="fw-bold"
+                                th:text="${related.name}">
+                            </h6>
+
+                            <!-- Thương hiệu -->
+                            <p class="text-muted small mb-2"
+                               th:text="${related.brand}">
+                            </p>
+
+                            <!-- Giá bán -->
+                            <div class="text-success fw-bold mb-3"
+                                 th:text="${#numbers.formatDecimal(
+                                     related.price.number,
+                                     1, 'POINT', 0, 'COMMA'
+                                 ) + ' đ'}">
+                            </div>
+
+                            <!-- Xem chi tiết -->
+                            <a th:href="@{/products/{id}(id=${related.id})}"
+                               class="btn btn-outline-success
+                                      btn-sm mt-auto">
+
+                                <i class="bi bi-eye me-1"></i>
+                                Xem chi tiết
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Không có sản phẩm gợi ý -->
+            <div th:if="${#lists.isEmpty(relatedProducts)}"
+                 class="card border-0 shadow-sm">
+
+                <div class="card-body text-center py-4">
+
+                    <i class="bi bi-inbox fs-1 text-muted"></i>
+
+                    <p class="text-muted mt-2 mb-0">
+
+                        Hiện chưa có sản phẩm cùng nhóm phù hợp.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script th:src="@{/webjars/bootstrap/5.3.3/js/bootstrap.bundle.min.js}">
+</script>
+
+</body>
+
+</html>
